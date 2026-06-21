@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Forge Clothings</title>
+  <meta name="description" content="Premium T-Shirts from Forge Clothings.">
+  <link rel="icon" type="image/png" href="images/products/black-tshirt.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .product-page {
+      padding: 120px 0 60px;
+    }
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .main-image {
+      background: var(--light);
+      border-radius: var(--r);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      padding: 20px;
+    }
+    .thumbnail-list {
+      display: flex;
+      gap: 12px;
+    }
+    .thumbnail {
+      width: 80px;
+      height: 100px;
+      background: var(--light);
+      border-radius: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      border: 2px solid transparent;
+      transition: var(--t);
+    }
+    .thumbnail.active {
+      border-color: var(--gold);
+    }
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-details h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+    .product-price-lg {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--glass-b);
+    }
+    .product-price-lg .current {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .product-price-lg .original {
+      font-size: 20px;
+      color: rgba(255,255,255,.3);
+      text-decoration: line-through;
+    }
+    .product-price-lg .off {
+      background: rgba(34,197,94,.1);
+      color: var(--success);
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .product-desc {
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+    .selector-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .size-guide-link {
+      color: var(--gold);
+      font-size: 12px;
+      text-transform: none;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .color-selector, .size-selector {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .color-option {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--t);
+    }
+    .color-option.active {
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+    .size-option {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--glass-b);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--t);
+    }
+    .size-option.active, .size-option:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    .action-group {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .qty-selector {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--glass-b);
+      border-radius: 50px;
+      padding: 0 16px;
+      height: 56px;
+    }
+    .qty-selector button {
+      background: none;
+      color: var(--white);
+      font-size: 20px;
+      width: 30px;
+    }
+    .qty-selector span {
+      width: 40px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .add-to-cart-btn {
+      flex: 1;
+      height: 56px;
+      border-radius: 50px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .add-to-cart-btn:hover {
+      background: var(--gold-l);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(212,175,55,.4);
+    }
+    .wishlist-btn-lg {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-b);
+      background: transparent;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .wishlist-btn-lg:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+    .features-list {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+    .features-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: rgba(255,255,255,.8);
+      font-size: 14px;
+    }
+    .features-list li .material-icons {
+      color: var(--gold);
+      font-size: 18px;
+    }
+    
+    @media (max-width: 992px) {
+      .product-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .action-group {
+        flex-wrap: wrap;
+      }
+      .qty-selector {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .add-to-cart-btn {
+        width: calc(100% - 72px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <!-- Same Nav -->
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><div class="brand-fc"><span>F</span><span>C</span></div><div class="brand-text"><span class="bt-forge">FORGE</span><span class="bt-clothing">CLOTHING</span></div></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?filter=new">New Arrivals</a>
+        <a href="shop.html?filter=bestseller">Best Sellers</a>
+      </div>
+      <div class="nav-icons">
+        <a href="shop.html" title="Search"><span class="material-icons">search</span></a>
+        <a href="wishlist.html" title="Wishlist"><span class="material-icons">favorite_border</span></a>
+        <button onclick="openCartDrawer()" title="Cart" style="position:relative">
+          <span class="material-icons">shopping_bag</span>
+          <span class="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PRODUCT PAGE CONTENT -->
+  <section class="section product-page" id="product-container">
+    <div class="container">
+      <div class="product-layout" id="product-details-content">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+  
+  <section class="section" style="background:var(--dark)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-title">You Might Also Like</div>
+      </div>
+      <div class="product-grid" data-auto data-limit="4"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Forge Clothings. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3><span class="material-icons" style="vertical-align:middle;margin-right:8px;color:var(--gold)">shopping_bag</span>Your Cart</h3>
+      <button onclick="closeCartDrawer()" style="background:none;color:var(--white);font-size:24px"><span class="material-icons">close</span></button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug');
+      const product = PRODUCTS.find(p => p.slug === slug) || PRODUCTS[0]; // fallback to first
+      
+      if(product) renderProductPage(product);
+    });
+
+    let currentQty = 1;
+    let selectedSize = '';
+    let selectedColor = '';
+    let currentProduct = null;
+
+    function renderProductPage(p) {
+      currentProduct = p;
+      selectedSize = p.sizes[0];
+      selectedColor = p.colors[0];
+      
+      const discount = Math.round((1 - p.price / p.comparePrice) * 100);
+      const inWish = wishlist.includes(p.id);
+      
+      const html = `
+        <div class="product-gallery reveal-left">
+          <div class="main-image">
+            <img id="main-img" src="${p.images[0]}" alt="${p.name}">
+          </div>
+          <div class="thumbnail-list">
+            ${p.images.map((img, i) => `
+              <div class="thumbnail ${i===0?'active':''}" onclick="setMainImage(this, '${img}')">
+                <img src="${img}" alt="${p.name} thumb">
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        
+        <div class="product-details reveal-right">
+          <div class="section-tag" style="margin-bottom:8px">${p.category.toUpperCase()}</div>
+          <h1>${p.name}</h1>
+          <div class="product-rating" style="margin-bottom:24px; font-size:14px">
+            ${'<span class="material-icons" style="color:var(--gold)">star</span>'.repeat(Math.floor(p.rating))}
+            <span style="color:rgba(255,255,255,.5); margin-left:8px">${p.rating} (${p.reviews} Reviews)</span>
+          </div>
+          
+          <div class="product-price-lg">
+            <span class="current">₹${p.price.toLocaleString()}</span>
+            <span class="original">₹${p.comparePrice.toLocaleString()}</span>
+            <span class="off">${discount}% OFF</span>
+          </div>
+          
+          <p class="product-desc">${p.description}</p>
+          
+          <ul class="features-list">
+            ${p.features.map(f => `<li><span class="material-icons">check_circle</span> ${f}</li>`).join('')}
+          </ul>
+          
+          <div>
+            <div class="selector-title">Color: <span id="color-label" style="color:rgba(255,255,255,.5); font-weight:400">${p.colorNames[0]}</span></div>
+            <div class="color-selector">
+              ${p.colors.map((c, i) => `
+                <div class="color-option ${i===0?'active':''}" style="background:${c}" onclick="selectColor(this, '${c}', '${p.colorNames[i]}')"></div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div>
+            <div class="selector-title">Size <span class="size-guide-link">Size Guide</span></div>
+            <div class="size-selector">
+              ${p.sizes.map((s, i) => `
+                <div class="size-option ${i===0?'active':''}" onclick="selectSize(this, '${s}')">${s}</div>
+              `).join('')}
+            </div>
+          </div>
+          
+          <div class="action-group">
+            <div class="qty-selector">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qty-val">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+            <button class="add-to-cart-btn" onclick="addCurrentToCart()">
+              <span class="material-icons">shopping_bag</span> Add To Cart
+            </button>
+            <button class="wishlist-btn-lg" onclick="toggleWishlist(${p.id}); this.querySelector('.material-icons').textContent = wishlist.includes(${p.id}) ? 'favorite' : 'favorite_border'" title="Wishlist">
+              <span class="material-icons" style="${inWish ? 'color:var(--gold)' : ''}">${inWish ? 'favorite' : 'favorite_border'}</span>
+            </button>
+          </div>
+          
+          <div style="background:rgba(255,255,255,.03); padding:16px; border-radius:8px; font-size:13px; color:rgba(255,255,255,.6); display:flex; gap:16px; align-items:center; border:1px solid var(--glass-b)">
+            <span class="material-icons" style="font-size:24px; color:var(--gold)">local_shipping</span>
+            <div>
+              <strong style="color:var(--white); display:block; margin-bottom:2px">Free Premium Delivery</strong>
+              Estimated delivery in 2-4 business days.
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('product-details-content').innerHTML = html;
+      document.title = `${p.name} — Forge Clothings`;
+    }
+
+    function setMainImage(el, src) {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectSize(el, size) {
+      selectedSize = size;
+      document.querySelectorAll('.size-option').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectColor(el, color, name) {
+      selectedColor = color;
+      document.getElementById('color-label').textContent = name;
+      document.querySelectorAll('.color-option').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function changeQty(delta) {
+      currentQty += delta;
+      if(currentQty < 1) currentQty = 1;
+      document.getElementById('qty-val').textContent = currentQty;
+    }
+
+    function addCurrentToCart() {
+      if(!currentProduct) return;
+      addToCart(currentProduct.id, selectedSize, selectedColor, currentQty);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+

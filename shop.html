@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Forge Clothings</title>
+  <meta name="description" content="Shop the latest collection of premium t-shirts, oversized fits, and minimal streetwear from Forge Clothings.">
+  <link rel="icon" type="image/png" href="images/products/black-tshirt.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .shop-header {
+      padding: 120px 0 60px;
+      text-align: center;
+      background: linear-gradient(to bottom, var(--dark) 0%, var(--black) 100%);
+      border-bottom: 1px solid var(--glass-b);
+    }
+    .shop-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+    .shop-layout {
+      display: flex;
+      gap: 32px;
+      padding: 60px 0;
+    }
+    .shop-sidebar {
+      width: 280px;
+      flex-shrink: 0;
+    }
+    .shop-main {
+      flex: 1;
+    }
+    .filter-group {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--glass-b);
+    }
+    .filter-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .filter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: rgba(255,255,255,.7);
+      transition: var(--t);
+    }
+    .filter-checkbox:hover {
+      color: var(--white);
+    }
+    .filter-checkbox input {
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      transition: var(--t);
+    }
+    .filter-checkbox input:checked {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+    .filter-checkbox input:checked::after {
+      content: '\e5ca';
+      font-family: 'Material Icons';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: var(--black);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .color-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .color-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: var(--t);
+      position: relative;
+    }
+    .color-swatch.active {
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+    .size-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .size-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--glass-b);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--t);
+      color: rgba(255,255,255,.7);
+    }
+    .size-chip.active, .size-chip:hover {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+    .shop-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      background: var(--dark);
+      padding: 16px 24px;
+      border-radius: var(--r);
+      border: 1px solid var(--glass-b);
+    }
+    .sort-select {
+      background: transparent;
+      color: var(--white);
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      cursor: pointer;
+    }
+    .sort-select option {
+      background: var(--dark);
+    }
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: rgba(255,255,255,.05);
+      border-radius: 50px;
+      padding: 8px 16px;
+      width: 300px;
+    }
+    .search-bar input {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      width: 100%;
+      padding-left: 8px;
+      outline: none;
+      font-family: inherit;
+    }
+    .mobile-filter-btn {
+      display: none;
+    }
+    @media (max-width: 992px) {
+      .shop-layout {
+        flex-direction: column;
+      }
+      .shop-sidebar {
+        width: 100%;
+        display: none; /* Hide by default on mobile, would need a drawer in full app */
+      }
+      .mobile-filter-btn {
+        display: flex;
+      }
+      .search-bar {
+        width: 100%;
+        margin-top: 16px;
+      }
+      .shop-toolbar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-logo"><div class="brand-fc"><span>F</span><span>C</span></div><div class="brand-text"><span class="bt-forge">FORGE</span><span class="bt-clothing">CLOTHING</span></div></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html" style="color:var(--gold)">Shop</a>
+        <a href="shop.html?filter=new">New Arrivals</a>
+        <a href="shop.html?filter=bestseller">Best Sellers</a>
+        </div>
+      <div class="nav-icons">
+        <a href="wishlist.html" title="Wishlist"><span class="material-icons">favorite_border</span></a>
+        <a href="login.html" title="Account"><span class="material-icons">person_outline</span></a>
+        <button onclick="openCartDrawer()" title="Cart" style="position:relative">
+          <span class="material-icons">shopping_bag</span>
+          <span class="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+      <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.add('active')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <button class="mobile-close" onclick="this.parentElement.classList.remove('active')">
+      <span class="material-icons">close</span>
+    </button>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop All</a>
+    <a href="shop.html?filter=new">New Arrivals</a>
+    <a href="shop.html?filter=bestseller">Best Sellers</a>
+    <a href="login.html">My Account</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="cart.html">Cart</a>
+  </div>
+
+  <!-- HEADER -->
+  <header class="shop-header">
+    <div class="container reveal">
+      <h1 class="shop-title">The Collection</h1>
+      <p style="color:rgba(255,255,255,.6); max-width:600px; margin:0 auto;">Explore our full range of premium streetwear. Crafted for everyday greatness.</p>
+    </div>
+  </header>
+
+  <!-- SHOP CONTENT -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container shop-layout">
+      <!-- SIDEBAR -->
+      <aside class="shop-sidebar reveal-left">
+        <div class="filter-group">
+          <div class="filter-title">Categories <span class="material-icons" style="font-size:16px">expand_more</span></div>
+          <div class="filter-list" id="cat-filters">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Gender <span class="material-icons" style="font-size:16px">expand_more</span></div>
+          <div class="filter-list">
+            <label class="filter-checkbox"><input type="checkbox" value="men" class="gender-filter"> Men</label>
+            <label class="filter-checkbox"><input type="checkbox" value="women" class="gender-filter"> Women</label>
+            <label class="filter-checkbox"><input type="checkbox" value="unisex" class="gender-filter"> Unisex</label>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="filter-title">Size <span class="material-icons" style="font-size:16px">expand_more</span></div>
+          <div class="size-chips" id="size-filters">
+            <div class="size-chip" data-size="XS">XS</div>
+            <div class="size-chip" data-size="S">S</div>
+            <div class="size-chip" data-size="M">M</div>
+            <div class="size-chip" data-size="L">L</div>
+            <div class="size-chip" data-size="XL">XL</div>
+            <div class="size-chip" data-size="XXL">XXL</div>
+          </div>
+        </div>
+        <div class="filter-group" style="border:none">
+          <div class="filter-title">Colors <span class="material-icons" style="font-size:16px">expand_more</span></div>
+          <div class="color-swatches">
+            <div class="color-swatch" style="background:#000000" data-color="black" title="Black"></div>
+            <div class="color-swatch" style="background:#FFFFFF" data-color="white" title="White"></div>
+            <div class="color-swatch" style="background:#1B2A4A" data-color="navy" title="Navy"></div>
+            <div class="color-swatch" style="background:#556B2F" data-color="olive" title="Olive"></div>
+            <div class="color-swatch" style="background:#722F37" data-color="maroon" title="Maroon"></div>
+            <div class="color-swatch" style="background:#808080" data-color="grey" title="Grey"></div>
+            <div class="color-swatch" style="background:#D2B48C" data-color="beige" title="Beige"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="shop-main reveal-right">
+        <div class="shop-toolbar">
+          <button class="btn btn-outline mobile-filter-btn" style="padding: 8px 16px"><span class="material-icons" style="font-size:18px">tune</span> Filters</button>
+          
+          <div style="display:flex; align-items:center; gap:16px">
+            <span style="font-size:13px; color:rgba(255,255,255,.5)" id="product-count">0 Products</span>
+            <select class="sort-select" id="sort-select">
+              <option value="recommended">Recommended</option>
+              <option value="newest">Newest Arrivals</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+            </select>
+          </div>
+          
+          <div class="search-bar">
+            <span class="material-icons" style="color:rgba(255,255,255,.5); font-size:20px">search</span>
+            <input type="text" id="search-input" placeholder="Search products...">
+          </div>
+        </div>
+
+        <div class="product-grid" id="shop-grid">
+          <!-- Populated by JS -->
+        </div>
+        
+        <div id="no-results" style="display:none; text-align:center; padding: 60px 0; color:rgba(255,255,255,.5)">
+          <span class="material-icons" style="font-size:48px; margin-bottom:16px; opacity:0.5">search_off</span>
+          <h3>No products found</h3>
+          <p>Try adjusting your filters or search query.</p>
+          <button class="btn btn-outline" style="margin-top:20px" onclick="resetFilters()">Clear Filters</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand-logo footer-brand"><div class="brand-fc"><span>F</span><span>C</span></div><div class="brand-text"><span class="bt-forge">FORGE</span><span class="bt-clothing">CLOTHING</span></div></div>
+          <p>Forged for Everyday Greatness. Premium T-Shirts crafted for style, comfort, and confidence.</p>
+          <div class="footer-social">
+            <a href="#" title="Instagram"><span class="material-icons">photo_camera</span></a>
+            <a href="#" title="Twitter"><span class="material-icons">tag</span></a>
+            <a href="#" title="Facebook"><span class="material-icons">facebook</span></a>
+            <a href="#" title="YouTube"><span class="material-icons">play_circle</span></a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=bestseller">Best Sellers</a></li>
+            <li><a href="shop.html?filter=limited">Limited Edition</a></li>
+            <li><a href="custom-tshirt.html">Custom T-Shirts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-policy.html">Shipping Info</a></li>
+            <li><a href="return-policy.html">Returns & Exchange</a></li>
+            <li><a href="order-tracking.html">Track Order</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="return-policy.html">Return Policy</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Forge Clothings. All rights reserved.</span>
+        <div class="payment-icons">
+          <span>VISA</span><span>Mastercard</span><span>UPI</span><span>RuPay</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3><span class="material-icons" style="vertical-align:middle;margin-right:8px;color:var(--gold)">shopping_bag</span>Your Cart</h3>
+      <button onclick="closeCartDrawer()" style="background:none;color:var(--white);font-size:24px"><span class="material-icons">close</span></button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer"></div>
+  </div>
+
+  <button class="back-top"><span class="material-icons">keyboard_arrow_up</span></button>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
+
+
+
+
+
+

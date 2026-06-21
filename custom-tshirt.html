@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom T-Shirt Designer — Forge Clothings</title>
+  <link rel="icon" type="image/png" href="images/products/black-tshirt.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .designer-page { padding: 100px 0 60px; min-height: 100vh; background: var(--black); }
+    .designer-layout { display: grid; grid-template-columns: 350px 1fr 300px; gap: 32px; height: calc(100vh - 160px); }
+    
+    .designer-panel { background: var(--dark); border-radius: var(--r); border: 1px solid var(--glass-b); display: flex; flex-direction: column; overflow: hidden; }
+    .panel-header { padding: 20px; border-bottom: 1px solid var(--glass-b); font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .panel-body { padding: 24px; flex: 1; overflow-y: auto; }
+    
+    .tool-btn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; margin-bottom: 12px; color: var(--white); font-weight: 600; font-size: 14px; transition: var(--t); cursor: pointer; }
+    .tool-btn:hover, .tool-btn.active { background: rgba(212,175,55,.1); border-color: var(--gold); color: var(--gold); }
+    
+    .designer-canvas-area { background: var(--light); border-radius: var(--r); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .canvas-toolbar { position: absolute; top: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.8); backdrop-filter: blur(10px); border-radius: 50px; padding: 8px; display: flex; gap: 8px; z-index: 10; border: 1px solid rgba(255,255,255,.1); }
+    .canvas-tool { width: 40px; height: 40px; border-radius: 50%; border: none; background: transparent; color: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: var(--t); }
+    .canvas-tool:hover, .canvas-tool.active { background: var(--gold); color: var(--black); }
+    
+    .canvas-container { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; }
+    #tshirt-base { max-width: 80%; max-height: 80%; object-fit: contain; transition: var(--t); filter: drop-shadow(0 20px 30px rgba(0,0,0,.1)); }
+    
+    /* Interactive overlay representing the printable area */
+    .print-area { position: absolute; width: 200px; height: 300px; border: 2px dashed rgba(212,175,55,.5); top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    
+    .color-picker { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+    .c-swatch { width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 3px solid transparent; box-shadow: 0 4px 10px rgba(0,0,0,.3); transition: var(--t); }
+    .c-swatch.active { border-color: var(--gold); transform: scale(1.1); }
+    
+    .input-field { width: 100%; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 8px; padding: 12px; color: var(--white); font-family: inherit; margin-bottom: 16px; outline: none; }
+    .input-field:focus { border-color: var(--gold); }
+    
+    @media (max-width: 1200px) {
+      .designer-layout { grid-template-columns: 300px 1fr; height: auto; }
+      .designer-canvas-area { min-height: 600px; }
+      .right-panel { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .designer-layout { grid-template-columns: 1fr; }
+      .right-panel { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAV -->
+  <nav class="nav" id="main-nav" style="background:rgba(0,0,0,.9); border-bottom:1px solid var(--glass-b)">
+    <div class="container nav-inner" style="padding:10px 0">
+      <a href="index.html" class="brand-logo"><div class="brand-fc"><span>F</span><span>C</span></div><div class="brand-text"><span class="bt-forge">FORGE</span><span class="bt-clothing">CLOTHING</span></div></a>
+      <div style="font-size:14px; font-weight:600; color:rgba(255,255,255,.5)">Custom Studio</div>
+      <div class="nav-icons">
+        <button onclick="openCartDrawer()" title="Cart" style="position:relative">
+          <span class="material-icons">shopping_bag</span>
+          <span class="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="designer-page">
+    <div class="container" style="max-width:1600px">
+      <div class="designer-layout">
+        
+        <!-- Left Panel: Tools -->
+        <div class="designer-panel reveal-left">
+          <div class="panel-header"><span class="material-icons">build</span> Design Tools</div>
+          <div class="panel-body">
+            
+            <div style="margin-bottom: 32px">
+              <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.5); margin-bottom:12px">T-Shirt Color</h4>
+              <div class="color-picker">
+                <div class="c-swatch active" style="background:#FFFFFF" onclick="changeShirtColor(this, 'images/products/white-tshirt.png')"></div>
+                <div class="c-swatch" style="background:#000000" onclick="changeShirtColor(this, 'images/products/black-tshirt.png')"></div>
+                <div class="c-swatch" style="background:#1B2A4A" onclick="changeShirtColor(this, 'images/products/navy-tshirt.png')"></div>
+                <div class="c-swatch" style="background:#556B2F" onclick="changeShirtColor(this, 'images/products/olive-tshirt.png')"></div>
+                <div class="c-swatch" style="background:#722F37" onclick="changeShirtColor(this, 'images/products/maroon-tshirt.png')"></div>
+              </div>
+            </div>
+
+            <button class="tool-btn" onclick="document.getElementById('upload-img').click()">
+              <span class="material-icons">add_photo_alternate</span> Upload Image / Logo
+            </button>
+            <input type="file" id="upload-img" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+            
+            <div style="background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.05); border-radius:8px; padding:16px; margin-top:24px">
+              <h4 style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.5); margin-bottom:12px">Add Text</h4>
+              <input type="text" id="custom-text-input" class="input-field" placeholder="Enter your text">
+              <div style="display:flex; gap:12px">
+                <select id="font-family" class="input-field" style="flex:1">
+                  <option value="Montserrat">Montserrat</option>
+                  <option value="Poppins">Poppins</option>
+                  <option value="Inter">Inter</option>
+                  <option value="Times New Roman">Serif</option>
+                </select>
+                <input type="color" id="text-color" value="#000000" style="width:48px; height:48px; padding:0; border:none; border-radius:8px; cursor:pointer">
+              </div>
+              <button class="btn btn-outline" style="width:100%; justify-content:center; padding:10px" onclick="addText()">Add To Design</button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Center: Canvas -->
+        <div class="designer-canvas-area reveal">
+          <div class="canvas-toolbar">
+            <button class="canvas-tool active" title="Front View"><span class="material-icons">checkroom</span></button>
+            <button class="canvas-tool" title="Back View"><span class="material-icons">flip</span></button>
+            <div style="width:1px; background:rgba(255,255,255,.2); margin:0 8px"></div>
+            <button class="canvas-tool" title="Undo"><span class="material-icons">undo</span></button>
+            <button class="canvas-tool" title="Redo"><span class="material-icons">redo</span></button>
+            <button class="canvas-tool" title="Clear All" onclick="clearDesign()"><span class="material-icons">delete_outline</span></button>
+          </div>
+          
+          <div class="canvas-container" id="design-area">
+            <img id="tshirt-base" src="images/products/white-tshirt.png" alt="T-Shirt">
+            <div class="print-area"></div>
+            
+            <!-- Dynamic elements will be appended here inside the print area conceptually -->
+            <!-- For this mockup, we just overlay an element absolutely -->
+            <div id="design-elements-container" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:200px; height:300px; z-index:5">
+              <!-- Elements go here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Panel: Order Details -->
+        <div class="designer-panel right-panel reveal-right">
+          <div class="panel-header"><span class="material-icons">shopping_cart_checkout</span> Order Details</div>
+          <div class="panel-body" style="display:flex; flex-direction:column">
+            
+            <div style="flex:1">
+              <h3 style="font-size:20px; font-weight:700; margin-bottom:8px">Custom Premium Tee</h3>
+              <p style="font-size:13px; color:rgba(255,255,255,.5); margin-bottom:24px">240 GSM Supima Cotton. Premium DTG printing.</p>
+              
+              <div style="font-size:28px; font-weight:700; color:var(--gold); margin-bottom:24px">₹1,999</div>
+              
+              <div style="margin-bottom:24px">
+                <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.5); margin-bottom:8px">Select Size</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap">
+                  <div class="c-swatch" style="width:auto; padding:0 16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; border:1px solid rgba(255,255,255,.2)" onclick="selectDSize(this)">S</div>
+                  <div class="c-swatch active" style="width:auto; padding:0 16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; border:1px solid var(--gold)" onclick="selectDSize(this)">M</div>
+                  <div class="c-swatch" style="width:auto; padding:0 16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; border:1px solid rgba(255,255,255,.2)" onclick="selectDSize(this)">L</div>
+                  <div class="c-swatch" style="width:auto; padding:0 16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:600; border:1px solid rgba(255,255,255,.2)" onclick="selectDSize(this)">XL</div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:24px">
+                <div style="font-size:12px; text-transform:uppercase; letter-spacing:1px; color:rgba(255,255,255,.5); margin-bottom:8px">Quantity</div>
+                <div style="display:flex; align-items:center; border:1px solid var(--glass-b); border-radius:50px; width:fit-content">
+                  <button style="width:40px; height:40px; background:none; color:white; font-size:20px" onclick="changeDQty(-1)">−</button>
+                  <span id="d-qty" style="width:40px; text-align:center; font-weight:600">1</span>
+                  <button style="width:40px; height:40px; background:none; color:white; font-size:20px" onclick="changeDQty(1)">+</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-gold" style="width:100%; justify-content:center; height:56px" onclick="saveAndAddToCart()">
+              <span class="material-icons">add_shopping_cart</span> Add To Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3><span class="material-icons" style="vertical-align:middle;margin-right:8px;color:var(--gold)">shopping_bag</span>Your Cart</h3>
+      <button onclick="closeCartDrawer()" style="background:none;color:var(--white);font-size:24px"><span class="material-icons">close</span></button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Simple mockup interactions for the designer
+    let currentDColor = 'White';
+    let currentDColorHex = '#FFFFFF';
+    let currentDSize = 'M';
+    let dQty = 1;
+
+    function changeShirtColor(el, imgPath) {
+      document.querySelectorAll('.color-picker .c-swatch').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+      document.getElementById('tshirt-base').src = imgPath;
+      currentDColorHex = el.style.backgroundColor;
+      // Derive simple name from hex for cart (hacky for demo)
+      if(imgPath.includes('black')) currentDColor = 'Black';
+      else if(imgPath.includes('navy')) currentDColor = 'Navy';
+      else if(imgPath.includes('olive')) currentDColor = 'Olive';
+      else if(imgPath.includes('maroon')) currentDColor = 'Maroon';
+      else currentDColor = 'White';
+    }
+
+    function selectDSize(el) {
+      document.querySelectorAll('.right-panel .c-swatch').forEach(s => {
+        s.classList.remove('active');
+        s.style.borderColor = 'rgba(255,255,255,.2)';
+      });
+      el.classList.add('active');
+      el.style.borderColor = 'var(--gold)';
+      currentDSize = el.textContent;
+    }
+
+    function changeDQty(delta) {
+      dQty += delta;
+      if(dQty < 1) dQty = 1;
+      document.getElementById('d-qty').textContent = dQty;
+    }
+
+    function addText() {
+      const text = document.getElementById('custom-text-input').value;
+      if(!text) return;
+      const font = document.getElementById('font-family').value;
+      const color = document.getElementById('text-color').value;
+      
+      const el = document.createElement('div');
+      el.textContent = text;
+      el.style.fontFamily = font;
+      el.style.color = color;
+      el.style.fontSize = '24px';
+      el.style.fontWeight = 'bold';
+      el.style.position = 'absolute';
+      el.style.top = '50%';
+      el.style.left = '50%';
+      el.style.transform = 'translate(-50%, -50%)';
+      el.style.cursor = 'move';
+      el.style.whiteSpace = 'nowrap';
+      // simple shadow for visibility on same color shirts
+      el.style.textShadow = '0 0 2px rgba(255,255,255,0.5)';
+      
+      document.getElementById('design-elements-container').appendChild(el);
+      document.getElementById('custom-text-input').value = '';
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = document.createElement('img');
+        img.src = event.target.result;
+        img.style.position = 'absolute';
+        img.style.maxWidth = '100px';
+        img.style.maxHeight = '100px';
+        img.style.top = '50%';
+        img.style.left = '50%';
+        img.style.transform = 'translate(-50%, -50%)';
+        img.style.cursor = 'move';
+        document.getElementById('design-elements-container').appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearDesign() {
+      document.getElementById('design-elements-container').innerHTML = '';
+    }
+
+    function saveAndAddToCart() {
+      // Mockup: add a special item to cart
+      const customId = 9999 + Math.floor(Math.random()*1000);
+      const img = document.getElementById('tshirt-base').src;
+      
+      const customProduct = {
+        id: customId,
+        name: "Custom Designed Tee",
+        price: 1999,
+        image: img,
+        size: currentDSize,
+        color: currentDColorHex,
+        qty: dQty
+      };
+      
+      cart.push(customProduct);
+      saveCart();
+      showToast("Custom design added to cart!");
+      openCartDrawer();
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+
+

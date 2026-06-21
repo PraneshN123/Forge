@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forge Clothings — Forged for Everyday Greatness</title>
+  <meta name="description" content="Premium T-Shirts crafted for style, comfort, and confidence. Shop luxury streetwear from Forge Clothings.">
+  <meta property="og:title" content="Forge Clothings — Premium Streetwear">
+  <meta property="og:description" content="Forged for Everyday Greatness. Premium T-Shirts.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="images/products/black-tshirt.png">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/3d-effects.css">
+</head>
+<body>
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <!-- PREMIUM LOADER -->
+  <div class="page-loader">
+    <div class="loader-content">
+      <div class="fc-loader-container liquid-text">
+        <span>F</span><span>C</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="main-nav">
+    <div class="container nav-inner">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px">
+        <span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:900;letter-spacing:2px">FORGE</span>
+        <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--gold)">Clothings</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="shop.html?filter=new">New Arrivals</a>
+        <a href="shop.html?filter=bestseller">Best Sellers</a>
+      </div>
+      <div class="nav-icons">
+        <a href="shop.html" title="Search"><span class="material-icons">search</span></a>
+        <a href="wishlist.html" title="Wishlist"><span class="material-icons">favorite_border</span></a>
+        <a href="login.html" title="Account"><span class="material-icons">person_outline</span></a>
+        <button onclick="openCartDrawer()" title="Cart" style="position:relative">
+          <span class="material-icons">shopping_bag</span>
+          <span class="cart-count" style="display:none">0</span>
+        </button>
+      </div>
+      <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.add('active')">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu">
+    <button class="mobile-close" onclick="this.parentElement.classList.remove('active')">
+      <span class="material-icons">close</span>
+    </button>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop All</a>
+    <a href="shop.html?filter=new">New Arrivals</a>
+    <a href="shop.html?filter=bestseller">Best Sellers</a>
+    <a href="login.html">My Account</a>
+    <a href="wishlist.html">Wishlist</a>
+    <a href="cart.html">Cart</a>
+  </div>
+
+  <!-- 3D HERO SECTION WITH VIDEO SCRUBBING -->
+  <section class="hero-video-scroll" id="hero">
+    <div class="hero-video-sticky">
+      <canvas id="hero-3d-canvas" class="hero-bg-video"></canvas>
+      <div class="hero-video-overlay"></div>
+      
+      <div class="particles" id="particles"></div>
+      
+      <div class="container hero-3d-container">
+        <div class="hero-3d-content reveal-left">
+          <div class="hero-dyn-sub">The Premium Standard</div>
+          <h1 class="hero-dyn-title 3d-text" id="hero-title" data-text="FORGE 3D.">FORGE 3D.</h1>
+          <p class="hero-dyn-desc glass-panel">Experience our garments in fully interactive 3D space. Scroll to explore the precision tailoring and premium materials.</p>
+          
+          <div class="hero-dyn-btns" style="margin-top: 40px;">
+            <a href="shop.html" class="btn btn-gold btn-3d-hover"><span class="material-icons">shopping_bag</span> Shop Now</a>
+            <a href="#features" class="btn btn-outline btn-3d-hover">Discover More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D FEATURE SHOWCASE -->
+  <section class="section sticky-showcase" id="features">
+    <div class="showcase-bg">
+      <img src="images/fabric-texture.png" alt="Fabric Texture">
+    </div>
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons">diamond</span> The Forge Experience</div>
+        <div class="section-title" style="color:var(--white)">Uncompromising Quality</div>
+      </div>
+      
+      <div class="showcase-grid">
+        <div class="showcase-text">
+          <div class="feature-block active glass-panel" data-index="0">
+            <h3><span class="material-icons">texture</span> Supima Cotton</h3>
+            <p>The top 1% of cotton grown in the world. Exceptionally strong, incredibly soft, and brilliantly colorfast.</p>
+          </div>
+          <div class="feature-block glass-panel" data-index="1">
+            <h3><span class="material-icons">straighten</span> Precision Tailoring</h3>
+            <p>Engineered for the perfect drape. Our fits are meticulously refined over hundreds of prototypes.</p>
+          </div>
+          <div class="feature-block glass-panel" data-index="2">
+            <h3><span class="material-icons">all_inclusive</span> Built to Last</h3>
+            <p>Reinforced stitching and pre-shrunk fabrics ensure your tee looks new wash after wash.</p>
+          </div>
+        </div>
+        <div class="showcase-visual 3d-tilt-container">
+          <div class="tilt-element glass-card">
+            <img src="images/products/black-tshirt.png" alt="Quality" class="floating-slow">
+            <div class="card-glare"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>★ Free Shipping Over ₹999</span>
+      <span>★ Premium Quality</span>
+      <span>★ 100% Cotton</span>
+      <span>★ Easy Returns</span>
+      <span>★ Cash On Delivery</span>
+      <span>★ Handcrafted With Love</span>
+      <span>★ Free Shipping Over ₹999</span>
+      <span>★ Premium Quality</span>
+      <span>★ 100% Cotton</span>
+      <span>★ Easy Returns</span>
+      <span>★ Cash On Delivery</span>
+      <span>★ Handcrafted With Love</span>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">grid_view</span> Browse By Category</div>
+        <div class="section-title">Featured Collections</div>
+        <p class="section-sub">Discover your style across our curated categories</p>
+      </div>
+      <div class="cat-grid" data-auto></div>
+    </div>
+  </section>
+
+  <!-- BEST SELLERS -->
+  <section class="section" style="background:var(--dark)" id="bestsellers">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">local_fire_department</span> Most Popular</div>
+        <div class="section-title">Best Sellers</div>
+        <p class="section-sub">Our most loved pieces, chosen by thousands</p>
+      </div>
+      <div class="product-grid" data-auto data-filter="bestseller" data-limit="4"></div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="section" id="newarrivals">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">new_releases</span> Just Dropped</div>
+        <div class="section-title">New Arrivals</div>
+        <p class="section-sub">Fresh styles, just for you</p>
+      </div>
+      <div class="product-grid" data-auto data-filter="new" data-limit="4"></div>
+    </div>
+  </section>
+
+  <!-- LIMITED EDITION -->
+  <section class="section limited-section" id="limited">
+    <div class="container">
+      <div class="limited-grid">
+        <div class="reveal-left">
+          <div class="section-tag"><span class="material-icons" style="font-size:16px">timer</span> Limited Edition</div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:16px">Exclusive Drop</h2>
+          <p style="color:rgba(255,255,255,.6);margin-bottom:8px;font-size:15px;line-height:1.8">Our limited-edition pieces are crafted in small batches using the finest materials. Once they're gone, they're gone forever.</p>
+          <div class="countdown"></div>
+          <a href="shop.html?filter=limited" class="btn btn-gold"><span class="material-icons" style="font-size:18px">bolt</span> Shop Limited Edition</a>
+        </div>
+        <div class="reveal-right">
+          <div class="product-grid" data-auto data-filter="limited" data-limit="2" style="grid-template-columns:repeat(2,1fr)"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM DESIGNER PROMO -->
+  <section class="section" id="custom">
+    <div class="container">
+      <div class="designer-promo">
+        <div class="designer-preview reveal-left">
+          <img src="images/products/white-tshirt.png" alt="Custom T-Shirt">
+        </div>
+        <div class="reveal-right">
+          <div class="section-tag"><span class="material-icons" style="font-size:16px">brush</span> Design Your Own</div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:16px">Custom T-Shirt Designer</h2>
+          <p style="color:rgba(255,255,255,.6);font-size:15px;line-height:1.8;margin-bottom:16px">Create your unique tee — upload images, add text, choose colors, and preview your design in real-time.</p>
+          <div class="designer-features">
+            <div class="designer-feat"><span class="material-icons">upload</span><span>Upload Image</span></div>
+            <div class="designer-feat"><span class="material-icons">text_fields</span><span>Add Text</span></div>
+            <div class="designer-feat"><span class="material-icons">palette</span><span>Pick Colors</span></div>
+            <div class="designer-feat"><span class="material-icons">preview</span><span>Live Preview</span></div>
+          </div>
+          <a href="custom-tshirt.html" class="btn btn-gold"><span class="material-icons" style="font-size:18px">design_services</span> Start Designing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" style="background:var(--dark)" id="reviews">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">format_quote</span> Testimonials</div>
+        <div class="section-title">What Our Customers Say</div>
+        <p class="section-sub">Real reviews from real people</p>
+      </div>
+      <div class="reviews-scroll" data-auto></div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="section" id="instagram">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">photo_camera</span> @forgeclothings</div>
+        <div class="section-title">Follow Us On Instagram</div>
+      </div>
+    </div>
+    <div class="insta-grid">
+      <div class="insta-item"><img src="images/products/black-tshirt.png" alt="Instagram" loading="lazy"></div>
+      <div class="insta-item"><img src="images/products/white-tshirt.png" alt="Instagram" loading="lazy"></div>
+      <div class="insta-item"><img src="images/products/navy-tshirt.png" alt="Instagram" loading="lazy"></div>
+      <div class="insta-item"><img src="images/products/olive-tshirt.png" alt="Instagram" loading="lazy"></div>
+      <div class="insta-item"><img src="images/products/maroon-tshirt.png" alt="Instagram" loading="lazy"></div>
+      <div class="insta-item"><img src="images/products/beige-tshirt.png" alt="Instagram" loading="lazy"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter reveal">
+        <div class="section-tag"><span class="material-icons" style="font-size:16px">mail</span> Stay Updated</div>
+        <h3 style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;margin-top:8px">Join The Forge Family</h3>
+        <p style="color:rgba(255,255,255,.5);margin-top:8px">Get 10% off your first order + exclusive access to new drops.</p>
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div style="display:flex;align-items:center;gap:10px">
+            <span style="font-family:'Montserrat',sans-serif;font-size:24px;font-weight:900;letter-spacing:2px">FORGE</span>
+            <span style="font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:3px;color:var(--gold)">CLOTHINGS</span>
+          </div>
+          <p>Forged for Everyday Greatness. Premium T-Shirts crafted for style, comfort, and confidence.</p>
+          <div class="footer-social">
+            <a href="#" title="Instagram"><span class="material-icons">photo_camera</span></a>
+            <a href="#" title="Twitter"><span class="material-icons">tag</span></a>
+            <a href="#" title="Facebook"><span class="material-icons">facebook</span></a>
+            <a href="#" title="YouTube"><span class="material-icons">play_circle</span></a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html?filter=new">New Arrivals</a></li>
+            <li><a href="shop.html?filter=bestseller">Best Sellers</a></li>
+            <li><a href="shop.html?filter=limited">Limited Edition</a></li>
+            <li><a href="custom-tshirt.html">Custom T-Shirts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="shipping-policy.html">Shipping Info</a></li>
+            <li><a href="return-policy.html">Returns & Exchange</a></li>
+            <li><a href="order-tracking.html">Track Order</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms & Conditions</a></li>
+            <li><a href="return-policy.html">Return Policy</a></li>
+            <li><a href="about.html">About Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Forge Clothings. All rights reserved.</span>
+        <div class="payment-icons">
+          <span>VISA</span><span>Mastercard</span><span>UPI</span><span>RuPay</span><span>COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="cart-drawer-overlay" onclick="closeCartDrawer()"></div>
+  <div class="cart-drawer">
+    <div class="cart-drawer-header">
+      <h3><span class="material-icons" style="vertical-align:middle;margin-right:8px;color:var(--gold)">shopping_bag</span>Your Cart</h3>
+      <button onclick="closeCartDrawer()" style="background:none;color:var(--white);font-size:24px"><span class="material-icons">close</span></button>
+    </div>
+    <div class="cart-drawer-body"></div>
+    <div class="cart-drawer-footer"></div>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button class="back-top"><span class="material-icons">keyboard_arrow_up</span></button>
+
+  <!-- SCRIPTS -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js?v=2"></script>
+  <script src="js/3d-interactions.js?v=2"></script>
+</body>
+</html>
+
